@@ -1,0 +1,454 @@
+{
+  "info": {
+    "name": "Phase 2 - Resume Builder & Management API Tests",
+    "description": "Complete test suite for Phase 2 Resume Builder & Management APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "YOUR_BEARER_TOKEN_HERE",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "c7a27135-2be0-4fff-aea6-9d9efe48d7cd",
+      "type": "string"
+    },
+    {
+      "key": "resumeId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login to Get Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student11@gmail.com\",\n  \"password\": \"your_password_here\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Resume Templates",
+      "item": [
+        {
+          "name": "Get Resume Templates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes/templates",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes", "templates"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Resume CRUD Operations",
+      "item": [
+        {
+          "name": "Create Resume - Modern Template",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('resumeId', response.data.resume.id);",
+                  "    console.log('Created resume with ID:', response.data.resume.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"v1\",\n  \"template_type\": \"modern\",\n  \"title\": \"My First Resume\",\n  \"content\": {\n    \"header\": {\n      \"name\": \"John Doe\",\n      \"email\": \"john@example.com\",\n      \"phone\": \"+1234567890\",\n      \"location\": \"San Francisco, CA\"\n    },\n    \"summary\": \"Experienced software developer with expertise in web technologies\",\n    \"sections\": [\"header\", \"summary\", \"experience\", \"education\", \"skills\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Resume - Professional Template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"v2\",\n  \"template_type\": \"professional\",\n  \"title\": \"Senior Developer Resume\",\n  \"content\": {\n    \"header\": {\n      \"name\": \"Sarah Johnson\",\n      \"email\": \"sarah.johnson@email.com\",\n      \"phone\": \"+1-555-0123\",\n      \"location\": \"San Francisco, CA\",\n      \"linkedin\": \"linkedin.com/in/sarahjohnson\"\n    },\n    \"summary\": \"Senior Full-Stack Developer with 5+ years of experience building scalable web applications\",\n    \"sections\": [\"header\", \"summary\", \"experience\", \"education\", \"skills\", \"certifications\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Resume - Classic Template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"v3\",\n  \"template_type\": \"classic\",\n  \"title\": \"Business Analyst Resume\",\n  \"content\": {\n    \"header\": {\n      \"name\": \"David Thompson\",\n      \"email\": \"david.thompson@business.com\",\n      \"phone\": \"+1-555-0321\",\n      \"location\": \"New York, NY\"\n    },\n    \"objective\": \"Experienced Business Analyst seeking opportunities to leverage data-driven insights\",\n    \"sections\": [\"header\", \"objective\", \"experience\", \"education\", \"skills\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Resume - Minimal Template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"v4\",\n  \"template_type\": \"minimal\",\n  \"title\": \"UX Designer Portfolio\",\n  \"content\": {\n    \"header\": {\n      \"name\": \"Maria Rodriguez\",\n      \"email\": \"maria@designstudio.com\",\n      \"phone\": \"+1-555-0789\",\n      \"portfolio\": \"mariarodriguez.design\"\n    },\n    \"summary\": \"UX Designer focused on creating intuitive and accessible digital experiences\",\n    \"sections\": [\"header\", \"summary\", \"experience\", \"skills\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Resumes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Resume by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes/{{resumeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes", "{{resumeId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Resume",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Resume Title\",\n  \"content\": {\n    \"header\": {\n      \"name\": \"John Doe Updated\",\n      \"email\": \"john.updated@example.com\",\n      \"phone\": \"+1234567890\",\n      \"location\": \"San Francisco, CA\"\n    },\n    \"summary\": \"Updated summary with more experience and skills\",\n    \"sections\": [\"header\", \"summary\", \"experience\", \"education\", \"skills\", \"projects\"]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes/{{resumeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes", "{{resumeId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Duplicate Resume",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('duplicatedResumeId', response.data.resume.id);",
+                  "    console.log('Duplicated resume with ID:', response.data.resume.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newVersion\": \"v1-copy\",\n  \"newTitle\": \"My First Resume (Copy)\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes/{{resumeId}}/duplicate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes", "{{resumeId}}", "duplicate"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Error Handling Tests",
+      "item": [
+        {
+          "name": "Create Resume - Duplicate Version (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"v1\",\n  \"template_type\": \"modern\",\n  \"title\": \"Duplicate Version Resume\",\n  \"content\": {\n    \"header\": {\n      \"name\": \"Test User\",\n      \"email\": \"test@example.com\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Resume - Invalid ID (Should Fail)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes/invalid-uuid-here",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes", "invalid-uuid-here"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Resume - Invalid ID (Should Fail)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Title\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes/invalid-uuid-here",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes", "invalid-uuid-here"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Duplicate Resume - Invalid ID (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newVersion\": \"v1-copy\",\n  \"newTitle\": \"Copy\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes/invalid-uuid-here/duplicate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes", "invalid-uuid-here", "duplicate"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Validation Tests",
+      "item": [
+        {
+          "name": "Create Resume - Missing Required Fields (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Incomplete Resume\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Resume - Invalid Template Type (Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"v5\",\n  \"template_type\": \"invalid_template\",\n  \"title\": \"Invalid Template Resume\",\n  \"content\": {\n    \"header\": {\n      \"name\": \"Test User\",\n      \"email\": \"test@example.com\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Cleanup Tests",
+      "item": [
+        {
+          "name": "Delete Resume",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes/{{resumeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes", "{{resumeId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Duplicated Resume",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes/{{duplicatedResumeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes", "{{duplicatedResumeId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Resume Deleted",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resumes/{{resumeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "resumes", "{{resumeId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+} 
